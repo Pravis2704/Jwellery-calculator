@@ -1,0 +1,78 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gold Jewellery Price Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f4f4; }
+    .container { max-width:500px; margin:40px auto; background:#fff; padding:25px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+    h2 { text-align:center; color:#444; }
+    label { display:block; margin:12px 0 6px; font-weight:bold; }
+    input, select { width:100%; padding:10px; font-size:16px; border:1px solid #ccc; border-radius:6px; }
+    button { width:100%; margin-top:15px; padding:12px; background:#e6b800; border:none; border-radius:6px; font-size:18px; font-weight:bold; color:#fff; cursor:pointer; }
+    button:hover { background:#cc9900; }
+    .result { margin-top:20px; background:#f9f9f9; padding:15px; border-radius:8px; border:1px solid #ddd; font-size:16px; }
+    .result b { color:darkgreen; font-size:18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>💎 Gold Jewellery Price Calculator</h2>
+
+    <label>Gold Rate (per gram): ₹</label>
+    <input type="number" id="goldRate" placeholder="Enter current gold rate">
+
+    <label>Ornament Type:</label>
+    <select id="ornamentType">
+      <option value="bugdi">Bugdi</option>
+      <option value="other">Other Ornaments</option>
+      <option value="chamki">Chamki</option>
+    </select>
+
+    <label>Gold Weight (grams): </label>
+    <input type="number" id="goldWeight" placeholder="Enter weight in grams">
+
+    <button onclick="calculatePrice()">Calculate Price</button>
+
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+    function calculatePrice() {
+      let rate = parseFloat(document.getElementById("goldRate").value);
+      let weight = parseFloat(document.getElementById("goldWeight").value);
+      let type = document.getElementById("ornamentType").value;
+
+      if(isNaN(rate) || isNaN(weight) || rate <= 0 || weight <= 0){
+        document.getElementById("output").innerHTML = "⚠ Please enter valid values.";
+        return;
+      }
+
+      let goldPrice = rate * weight;
+      let makingCharges;
+
+      if(type === "bugdi") {
+        makingCharges = goldPrice * 0.20; // 20% making
+      } else if(type === "chamki") {
+        makingCharges = 500; // fixed ₹500
+      } else {
+        makingCharges = goldPrice * 0.14; // 14% making
+      }
+
+      let subTotal = goldPrice + makingCharges;
+      let gst = subTotal * 0.03; // 3% GST for all types
+      let finalPrice = subTotal + gst;
+
+      let makingText = (type === "chamki") ? "₹500 (Fixed)" : `${(makingCharges / goldPrice * 100).toFixed(2)}%`;
+
+      document.getElementById("output").innerHTML = 
+        `Gold Price: ₹${goldPrice.toFixed(2)} <br>
+         Making Charges (${makingText}): ₹${makingCharges.toFixed(2)} <br>
+         SubTotal: ₹${subTotal.toFixed(2)} <br>
+         GST (3%): ₹${gst.toFixed(2)} <br><hr>
+         Final Price: <b>₹${finalPrice.toFixed(2)}</b>`;
+    }
+  </script>
+</body>
+</html>
